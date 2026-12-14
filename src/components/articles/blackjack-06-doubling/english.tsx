@@ -259,16 +259,16 @@ export const english: ArticleContent = {
                 for each group we then find out the edge of a strategy that involves doubling. In
                 this case, -3.27%.
             </p>
-            <ResponsiveTable<[string, string, string, string]>
+            <ResponsiveTable<[string, string, string, string, string]>
                 rows={[
-                    ['Result', 'Bet multiplier', 'Probability', 'Pot variation'],
-                    ['Wins', '+1 bet', '33.56%', '+33.56% bet'],
-                    ['Blackjack wins', '+3/2 bets', '4.51%', '+6.76% bet'],
-                    ['Doubled wins', '+2 bets', '4.54%', '+9.08% bet'],
-                    ['Pushes', '+0 bets', '8.33%', '+0 bet'],
-                    ['Losses', '-1 bet', '45.43%', '-45.43% bet'],
-                    ['Doubled losses', '-2 bets', '3.63%', '-7.25% bet'],
-                    ['Edge', '', '', '-3.27% bet']
+                    ['Result', 'Modifiers', 'Bet multiplier', 'Probability', 'Pot variation'],
+                    ['Wins', '-', '+1 bet', '33.56%', '+33.56% bet'],
+                    ['', 'Blackjack', '+3/2 bets', '4.51%', '+6.76% bet'],
+                    ['', 'Double bet', '+2 bets', '4.54%', '+9.08% bet'],
+                    ['Pushes', '-', '+0 bets', '8.33%', '+0 bet'],
+                    ['Losses', '-', '-1 bet', '45.43%', '-45.43% bet'],
+                    ['', 'Double bet', '-2 bets', '3.63%', '-7.25% bet'],
+                    ['Edge', '', '', '', '-3.27% bet']
                 ]}
             />
             <p style={{ textAlign: 'center' }}>
