@@ -13,7 +13,7 @@ export const catalan: ArticleContent = {
     introduction: (
         <p>
             Per fer el joc més atractiu pels jugadors, els casinos ofereixen accions addicionals a
-            banda de plantar-se o demanar carta. Aquestes accions no sempre són rendibles però, i
+            banda de plantar-se o demanar carta. Aquestes accions però no sempre són rendibles, i
             podem acabar perdent més diners dels que ens tocaria si les triem indiscriminadament. En
             aquest capítol veurem com doblar en les situacions adequades ens ajudarà a guanyar més
             diners al final del dia.
@@ -40,10 +40,9 @@ export const catalan: ArticleContent = {
                 següent és un 3, i així successivament. La puntuació final de la mà sempre estarà
                 dins del rang 6 - 15. Com que la puntuació final del crupier sempre és 17 o
                 superior, amb un rang de puntuacions finals com aquest només guanyarem la partida
-                quan el crupier es passi de 21. A la pràctica, això fa que, amb mans de 4 punts,
-                doblar sigui el mateix que plantar-se. Amb la diferència que perdrem el doble de
-                diners, ja que haurem doblat l'aposta. Axi doncs, doblar una mà de 4 punts és una
-                mala jugada.
+                quan el crupier es passi de 21. A la pràctica això fa que amb mans de 4 punts doblar
+                sigui el mateix que plantar-se. Amb la diferència que perdrem el doble de diners, ja
+                que haurem doblat l'aposta. Axi doncs, doblar una mà de 4 punts és una mala jugada.
             </p>
             <ArticleImage
                 articleId={ArticleId.blackjack06Doubling}
@@ -138,26 +137,27 @@ export const catalan: ArticleContent = {
                 </i>
             </p>
             <p>
-                Com afecta els guanys esperats de l'estratègia doblar? Per trobar la resposta haurem
-                de modificar lleugerament els càlculs que vam fer als capítols 2 i 3. Al{' '}
+                Com afecta els guanys esperats de l'estratègia el fet de doblar? Per trobar la
+                resposta haurem de modificar lleugerament els càlculs que vam fer als capítols 2 i
+                3. Al{' '}
                 <ArticleLink articleId={ArticleId.blackjack02FinalScores}>capítol 2</ArticleLink>{' '}
                 vam elaborar una llista de totes les mans possibles amb què pot acabar un jugador.
                 Doblar fa que algunes de les mans d'aquesta llista acabin amb una aposta doble. Les
-                mans de 8,2 i 8,3, per exemple, doblaran i acabaran amb un multiplicador d'aposta de
-                2x. Cal que en prenguem nota.
+                mans de 8,2 i 8,3, per exemple, doblaran i acabaran amb una aposta doble. Cal que en
+                prenguem nota.
             </p>
             <ResponsiveTable<[string, string, string, string]>
                 rows={[
-                    ['Cartes', 'Puntuació', 'Probabilitat', "Multiplicador de l'aposta"],
+                    ['Cartes', 'Puntuació', 'Probabilitat', 'Modificadors'],
                     ['...', '...', '...', '...'],
-                    ['8, A', '9/19', '0.59%', '1x'],
-                    ['8, 2, D, A', '11/21', '0.05%', '2x'],
+                    ['8, A', '9/19', '0.59%', '-'],
+                    ['8, 2, D, A', '11/21', '0.05%', 'Aposta doble'],
                     ['...', '...', '...', '...'],
-                    ['8, 2, D, K', '20', '0.05%', '2x'],
-                    ['8, 3, D, A', '12', '0.05%', '2x'],
+                    ['8, 2, D, K', '20', '0.05%', 'Aposta doble'],
+                    ['8, 3, D, A', '12', '0.05%', 'Aposta doble'],
                     ['...', '...', '...', '...'],
-                    ['8, 3, D, K', '21', '0.05%', '2x'],
-                    ['8, 4, A, A, A', '15', '2.7e-4%', '1x'],
+                    ['8, 3, D, K', '21', '0.05%', 'Aposta doble'],
+                    ['8, 4, A, A, A', '15', '2.7e-4%', '-'],
                     ['...', '...', '...', '...']
                 ]}
             />
@@ -171,22 +171,22 @@ export const catalan: ArticleContent = {
             </p>
             <p>
                 Després vam agrupar les mans per les seves puntuacions finals. Com que ara algunes
-                de les mans impliquen apostes dobles, hem de tenir en compte el multiplicador de
-                l'aposta a l'hora d'agrupar-les. Tindrem un grup diferent per a cada combinació de
-                puntuació final i multiplicador d'aposta. Així reflectirem les diferents maneres que
-                hi ha d'arribar a cada mà final. Podem arribar a una puntuació final de 15, per
-                exemple, plantant-nos amb una mà de 8,7, però també doblant amb una mà de 7,3 i
-                rebent un 5. Tots dos camins produeixen una puntuació final de 15, però com que els
-                pagaments són diferents, volem tractar aquestes mans finals per separat.
+                de les mans impliquen apostes dobles, hem de tenir en compte la mida de l'aposta a
+                l'hora d'agrupar-les. Tindrem un grup diferent per a cada combinació de puntuació
+                final i mida d'aposta. Així reflectirem les diferents maneres que hi ha d'arribar a
+                cada mà final. Podem arribar a una puntuació final de 15, per exemple, plantant-nos
+                amb una mà de 8,7, però també doblant amb una mà de 7,3 i rebent un 5. Tots dos
+                camins produeixen una puntuació final de 15, però com que els pagaments són
+                diferents, volem tractar aquestes mans finals per separat.
             </p>
             <ResponsiveTable<[string, string, string]>
                 rows={[
-                    ['Puntuació', "Multiplicador de l'aposta", 'Probabilitat'],
-                    ['12', '2x', '0.68%'],
-                    ['13', '2x', '0.68%'],
-                    ['14', '2x', '0.68%'],
-                    ['15', '1x', '11.77%'],
-                    ['', '2x', '0.68%'],
+                    ['Puntuació', 'Modificadors', 'Probabilitat'],
+                    ['12', 'Aposta doble', '0.68%'],
+                    ['13', 'Aposta doble', '0.68%'],
+                    ['14', 'Aposta doble', '0.68%'],
+                    ['15', '-', '11.77%'],
+                    ['', 'Aposta doble', '0.68%'],
                     ['...', '...', '...']
                 ]}
             />{' '}
@@ -212,22 +212,11 @@ export const catalan: ArticleContent = {
                 [string, string, string, string, string, string, string, string, string, string]
             >
                 rows={[
-                    [
-                        '',
-                        "Multiplicador de l'aposta",
-                        '17',
-                        '18',
-                        '19',
-                        '20',
-                        '21',
-                        'BJ',
-                        '22+',
-                        'Total'
-                    ],
+                    ['', 'Modificadors', '17', '18', '19', '20', '21', 'BJ', '22+', 'Total'],
                     ['...', '...', '...', '...', '...', '...', '...', '...', '...', '...'],
                     [
                         '14',
-                        '2x',
+                        'Aposta doble',
                         '0.10%',
                         '0.10%',
                         '0.09%',
@@ -239,7 +228,7 @@ export const catalan: ArticleContent = {
                     ],
                     [
                         '15',
-                        '1x',
+                        '-',
                         '1.71%',
                         '1.64%',
                         '1.57%',
@@ -251,7 +240,7 @@ export const catalan: ArticleContent = {
                     ],
                     [
                         '',
-                        '2x',
+                        'Aposta doble',
                         '0.10%',
                         '0.10%',
                         '0.09%',
@@ -358,8 +347,8 @@ export const catalan: ArticleContent = {
             <p style={{ textAlign: 'center' }}>
                 <i>
                     S = Plantar-se / H = Demanar / D = Doblar. Font:{' '}
-                    <Anchor url="https://capelski.github.io/blackjack-stats/ca/dealer/summary?d=all&dsm=compact">
-                        https://capelski.github.io/blackjack-stats/ca/dealer/summary?d=all&dsm=compact
+                    <Anchor url="https://capelski.github.io/blackjack-stats/ca/dealer/strategy?d=all&dsm=compact">
+                        https://capelski.github.io/blackjack-stats/ca/dealer/strategy?d=all&dsm=compact
                     </Anchor>
                 </i>
             </p>
@@ -367,8 +356,9 @@ export const catalan: ArticleContent = {
                 Finalment, cal tenir en compte que alguns casinos només permeten doblar amb
                 puntuacions de 9, 10 o 11. Això redueix l'avantatge de l'estratègia fins a -1.25%
                 però, d'altra banda, fa l'estratègia més fàcil de recordar. Al capítol següent
-                parlarem de com millorar encara més els guanys esperats dividint les parelles quan
-                toqui.
+                veurem com{' '}
+                <ArticleLink articleId={ArticleId.blackjack07Splitting}>dividir</ArticleLink> les
+                mans adequades ens pot ajudar a millorar encara més els guanys esperats.
             </p>
             <ResponsiveTable<
                 [
@@ -413,8 +403,8 @@ export const catalan: ArticleContent = {
             <p style={{ textAlign: 'center' }}>
                 <i>
                     S = Plantar-se / H = Demanar / D = Doblar. Font:{' '}
-                    <Anchor url="https://capelski.github.io/blackjack-stats/ca/dealer/summary?d=9-to-11&dsm=compact">
-                        https://capelski.github.io/blackjack-stats/ca/dealer/summary?d=9-to-11&dsm=compact
+                    <Anchor url="https://capelski.github.io/blackjack-stats/ca/dealer/strategy?d=9-to-11&dsm=compact">
+                        https://capelski.github.io/blackjack-stats/ca/dealer/strategy?d=9-to-11&dsm=compact
                     </Anchor>
                 </i>
             </p>

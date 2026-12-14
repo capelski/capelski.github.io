@@ -133,21 +133,21 @@ export const english: ArticleContent = {
                 <ArticleLink articleId={ArticleId.blackjack02FinalScores}>chapter 2</ArticleLink>,
                 we compiled a list of all the possible hands a player can end up with. Doubling
                 causes some of the hands in that list to end up with a doubled bet size. Hands of
-                8,2 and 8,3, for example, will double and end up with a 2x bet multiplier. Let's
-                keep track of that.
+                8,2 and 8,3, for example, will double and end up with double bet. Let's keep track
+                of that.
             </p>
             <ResponsiveTable<[string, string, string, string]>
                 rows={[
-                    ['Cards', 'Score', 'Probability', 'Bet multiplier'],
+                    ['Cards', 'Score', 'Probability', 'Modifiers'],
                     ['...', '...', '...', '...'],
-                    ['8, A', '9/19', '0.59%', '1x'],
-                    ['8, 2, D, A', '11/21', '0.05%', '2x'],
+                    ['8, A', '9/19', '0.59%', '-'],
+                    ['8, 2, D, A', '11/21', '0.05%', 'Double bet'],
                     ['...', '...', '...', '...'],
-                    ['8, 2, D, K', '20', '0.05%', '2x'],
-                    ['8, 3, D, A', '12', '0.05%', '2x'],
+                    ['8, 2, D, K', '20', '0.05%', 'Double bet'],
+                    ['8, 3, D, A', '12', '0.05%', 'Double bet'],
                     ['...', '...', '...', '...'],
-                    ['8, 3, D, K', '21', '0.05%', '2x'],
-                    ['8, 4, A, A, A', '15', '2.7e-4%', '1x'],
+                    ['8, 3, D, K', '21', '0.05%', 'Double bet'],
+                    ['8, 4, A, A, A', '15', '2.7e-4%', '-'],
                     ['...', '...', '...', '...']
                 ]}
             />
@@ -161,21 +161,21 @@ export const english: ArticleContent = {
             </p>
             <p>
                 We then grouped the hands by their final scores. Since now some of the hands involve
-                doubled bets, we need to account for the bet multiplier when grouping them. We will
-                have a different group for each final score and bet multiplier. This reflects the
-                different ways there are to reach each final hand. We can get to a final score of
-                15, for example, by standing on a 8,7 hand, but also by doubling on a 7,3 hand and
-                being dealt a 5. Both paths produce a final score of 15, but since the payouts are
-                different, we want to treat those final hands separately.
+                doubled bets, we need to account for the bet size when grouping them. We will have a
+                different group for each final score and bet size. This reflects the different ways
+                there are to reach each final hand. We can get to a final score of 15, for example,
+                by standing on a 8,7 hand, but also by doubling on a 7,3 hand and being dealt a 5.
+                Both paths produce a final score of 15, but since the payouts are different, we want
+                to treat those final hands separately.
             </p>
             <ResponsiveTable<[string, string, string]>
                 rows={[
-                    ['Score', 'Bet multiplier', 'Probability'],
-                    ['12', '2x', '0.68%'],
-                    ['13', '2x', '0.68%'],
-                    ['14', '2x', '0.68%'],
-                    ['15', '1x', '11.77%'],
-                    ['', '2x', '0.68%'],
+                    ['Score', 'Modifiers', 'Probability'],
+                    ['12', 'Double bet', '0.68%'],
+                    ['13', 'Double bet', '0.68%'],
+                    ['14', 'Double bet', '0.68%'],
+                    ['15', '-', '11.77%'],
+                    ['', 'Double bet', '0.68%'],
                     ['...', '...', '...']
                 ]}
             />{' '}
@@ -201,11 +201,11 @@ export const english: ArticleContent = {
                 [string, string, string, string, string, string, string, string, string, string]
             >
                 rows={[
-                    ['', 'Bet multiplier', '17', '18', '19', '20', '21', 'BJ', '22+', 'Total'],
+                    ['', 'Modifiers', '17', '18', '19', '20', '21', 'BJ', '22+', 'Total'],
                     ['...', '...', '...', '...', '...', '...', '...', '...', '...', '...'],
                     [
                         '14',
-                        '2x',
+                        'Double bet',
                         '0.10%',
                         '0.10%',
                         '0.09%',
@@ -217,7 +217,7 @@ export const english: ArticleContent = {
                     ],
                     [
                         '15',
-                        '1x',
+                        '-',
                         '1.71%',
                         '1.64%',
                         '1.57%',
@@ -229,7 +229,7 @@ export const english: ArticleContent = {
                     ],
                     [
                         '',
-                        '2x',
+                        'Double bet',
                         '0.10%',
                         '0.10%',
                         '0.09%',
@@ -324,8 +324,8 @@ export const english: ArticleContent = {
             <p style={{ textAlign: 'center' }}>
                 <i>
                     S = Stand / H = Hit / D = Double. Source:{' '}
-                    <Anchor url="https://capelski.github.io/blackjack-stats/en/dealer/summary?d=all&dsm=compact">
-                        https://capelski.github.io/blackjack-stats/en/dealer/summary?d=all&dsm=compact
+                    <Anchor url="https://capelski.github.io/blackjack-stats/en/dealer/strategy?d=all&dsm=compact">
+                        https://capelski.github.io/blackjack-stats/en/dealer/strategy?d=all&dsm=compact
                     </Anchor>
                 </i>
             </p>
@@ -333,7 +333,9 @@ export const english: ArticleContent = {
                 Finally, note that some casinos only allow doubling with scores of 9, 10 or 11. That
                 reduces the strategy edge to -1.25% but, on the flip side, it makes the strategy
                 easier to remember. In the next chapter we will discuss further improving the
-                expected earnings by splitting pairs when appropriate.
+                expected earnings by{' '}
+                <ArticleLink articleId={ArticleId.blackjack07Splitting}>splitting</ArticleLink>{' '}
+                pairs when appropriate.
             </p>
             <ResponsiveTable<
                 [
@@ -366,8 +368,8 @@ export const english: ArticleContent = {
             <p style={{ textAlign: 'center' }}>
                 <i>
                     S = Stand / H = Hit / D = Double. Source:{' '}
-                    <Anchor url="https://capelski.github.io/blackjack-stats/en/dealer/summary?d=9-to-11&dsm=compact">
-                        https://capelski.github.io/blackjack-stats/en/dealer/summary?d=9-to-11&dsm=compact
+                    <Anchor url="https://capelski.github.io/blackjack-stats/en/dealer/strategy?d=9-to-11&dsm=compact">
+                        https://capelski.github.io/blackjack-stats/en/dealer/strategy?d=9-to-11&dsm=compact
                     </Anchor>
                 </i>
             </p>

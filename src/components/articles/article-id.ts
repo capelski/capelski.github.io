@@ -43,5 +43,6 @@ export enum ArticleId {
     blackjack03ExpectedEarnings = 'blackjack-03-expected-earnings',
     blackjack04OptimalActions = 'blackjack-04-optimal-actions',
     blackjack05DealerCard = 'blackjack-05-dealer-card',
-    blackjack06Doubling = 'blackjack-06-doubling'
+    blackjack06Doubling = 'blackjack-06-doubling',
+    blackjack07Splitting = 'blackjack-07-splitting'
 }

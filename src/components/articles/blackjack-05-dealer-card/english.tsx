@@ -468,8 +468,8 @@ export const english: ArticleContent = {
             <p style={{ textAlign: 'center' }}>
                 <i>
                     S = Stand / H = Hit. Source:{' '}
-                    <Anchor url="https://capelski.github.io/blackjack-stats/en/dealer/summary?dsm=compact">
-                        https://capelski.github.io/blackjack-stats/en/dealer/summary?dsm=compact
+                    <Anchor url="https://capelski.github.io/blackjack-stats/en/dealer/strategy?dsm=compact">
+                        https://capelski.github.io/blackjack-stats/en/dealer/strategy?dsm=compact
                     </Anchor>
                 </i>
             </p>
